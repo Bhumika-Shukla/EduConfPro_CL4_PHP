@@ -1,0 +1,118 @@
+/* public/assets/css/style.css */
+
+/* --- GENERAL STYLES --- */
+:root {
+    --primary-color: #007bff; /* Example: Royal Blue */
+    --accent-color: #ffc107; /* Example: Orange/Yellow for ticket button */
+    --dark-blue: #0A1930; /* Deep Navy Blue for background */
+    --text-light: #f8f9fa;
+}
+
+body {
+    background-color: #f7f3ed; /* Light background for the overall page */
+}
+
+/* --- HEADER AND NAVIGATION --- */
+.bg-dark-blue {
+    background-color: var(--dark-blue) !important;
+}
+
+.main-header .navbar {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.buy-ticket-btn {
+    background-color: var(--accent-color);
+    border: none;
+    font-weight: bold;
+    padding: 8px 20px;
+}
+
+/* --- HOME PAGE HERO SECTION (Blue Part) --- */
+.hero-section {
+    background-color: var(--dark-blue);
+    color: var(--text-light);
+    padding-top: 150px; /* Space for fixed header */
+    padding-bottom: 100px;
+    /* This is where you add the complex background image or SVG for the hexagonal pattern */
+    /* Example: background-image: url('../images/banners/hero_bg_pattern.svg'); */
+    background-size: cover;
+    background-position: center bottom;
+}
+
+.hero-content {
+    padding-right: 50px;
+}
+
+.annual-title {
+    font-size: 20px;
+    letter-spacing: 5px;
+    opacity: 0.8;
+}
+
+.meetup-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.meetup-title strong {
+    color: #4CAF50; /* A contrasting color for emphasis, like the image */
+}
+
+.join-newsletter {
+    margin-top: 20px;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+/* Subscription Form */
+.subscription-form input[type="email"] {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-light);
+    padding: 10px 15px;
+    border-radius: 5px 0 0 5px;
+    max-width: 300px; /* Adjust as needed */
+}
+
+.subscription-form .subscribe-btn {
+    background-color: var(--primary-color); 
+    border-radius: 0 5px 5px 0;
+    font-weight: bold;
+}
+
+.subscription-form input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Social Icons */
+.follow-us {
+    font-size: 16px;
+    margin-right: 15px;
+}
+
+.social-icons img {
+    height: 25px;
+    margin-right: 10px;
+    /* You may need complex CSS to give them the hexagonal shape with glow */
+}
+
+/* Hero Graphic (The Right Side with Hexagons) */
+.hero-graphic {
+    /* For the complex visual graphic, use background images, SVGs, or dedicated CSS modules. */
+    /* The speaker images will be clipped into a hexagonal shape using CSS 'clip-path' property. */
+    text-align: center;
+    min-height: 400px;
+}
+
+.speaker-main-img {
+    width: 250px; 
+    height: 280px; 
+    object-fit: cover;
+    /* This is the complex part: use clip-path to make it a hexagon */
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    border: 5px solid #20c997; /* Example border color for glow effect */
+    transition: transform 0.3s ease;
+}
