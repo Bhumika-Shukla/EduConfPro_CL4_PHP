@@ -13,10 +13,11 @@ Options -Indexes
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
-    # Send everything to index.php if not a real file/folder
+    # FIXED: Aapke bataye gaye logic ke mutabiq sahi rewrite rules
+    RewriteEngine On
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.*)$ index.php/$1 [L,NC,QSA]
+    RewriteRule ^(.*)$ index.php/$1 [L]
 
     # Authorization header pass along
     RewriteCond %{HTTP:Authorization} .

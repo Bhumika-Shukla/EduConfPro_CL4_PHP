@@ -1,34 +1,36 @@
 <?php
-
 namespace App\Controllers\User;
 use App\Controllers\BaseController;
 
 class EventController extends BaseController {
+    
+    public function submit_registration() {
+        $session = session();
+        $db = \Config\Database::connect();
+        
+        $amount = $this->request->getPost('amount');
+        
+        $data = [
+            'student_id'    => $session->get('user_id'),
+            'event_id'      => $this->request->getPost('event_id'),
+            'student_name'  => $session->get('username'),
+            'student_email' => $session->get('email'),
+            'amount'        => $amount,
+            'status'        => ($amount > 0) ? 'pending' : 'approved',
+            'created_at'    => date('Y-m-d H:i:s')
+        ];
 
-    public function my_events() {
-        $data['title'] = "My Registered Events";
-        // Ensure file exists at: app/Views/user_panel/my_events.php
-        return view('user_panel/my_events', $data);
-    }
+        // Agar paid event hai to Transaction ID add karein
+        if ($amount > 0) {
+            $data['transaction_id'] = $this->request->getPost('transaction_id');
+        } else {
+            $data['transaction_id'] = 'FREE';
+        }
 
-    public function certificates() {
-    // Ye line tabhi kaam karegi jab file ka naam exactly 'certificates.php' hoga
-    return view('user_panel/certificates');
-    }
-
-    public function about() {
-        return view('user/about');
-    }
-
-    // Category Pages
-    public function event_list() { return view('user/event_list'); }
-    public function conference_list() { return view('user/conference_list'); }
-    public function workshop_list() { return view('user/workshop_list'); }
-    public function webinar_list() { return view('user/webinar_list'); }
-    public function seminar_list() { return view('user/seminar_list'); }
-    public function tech_summit_list() { return view('user/tech-summit_list'); }
-
-    public function event_register($id = null) {
-        return view('user/event_register', ['id' => $id]);
+        if ($db->table('registrations')->insert($data)) {
+            return redirect()->to(base_url('student/dashboard'))->with('success', 'Registered successfully!');
+        } else {
+            return redirect()->back()->with('error', 'Something went wrong.');
+        }
     }
 }

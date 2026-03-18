@@ -1,13 +1,10 @@
-    </main>
-    <!-- ================= FOOTER ================= -->
-    <footer class="site-footer">
+</main>
+    <footer class="site-footer" style="background-color: #ffffff !important; border-top: 1px solid #e9ecef;">
         <div class="container-fluid px-4">
 
-            <!-- Footer Top -->
             <div class="footer-top">
                 <div class="row">
 
-                    <!-- About -->
                     <div class="col-lg-4 col-md-6 mb-4">
                         <div class="footer-logo">
                             <div class="footer-logo-icon">
@@ -31,36 +28,27 @@
                         </div>
                     </div>
 
-                    <!-- Quick Links -->
                     <div class="col-lg-2 col-md-6 mb-4">
                         <h5 class="footer-heading">Quick Links</h5>
                         <ul class="footer-links">
-                            <li><a href="<?= base_url('dashboard') ?>"><i class="bi bi-chevron-right"></i> Dashboard</a>
-                            </li>
+                            <li><a href="<?= base_url('dashboard') ?>"><i class="bi bi-chevron-right"></i> Dashboard</a></li>
                             <li><a href="<?= base_url('events') ?>"><i class="bi bi-chevron-right"></i> Events</a></li>
-                            <li><a href="<?= base_url('registrations') ?>"><i class="bi bi-chevron-right"></i>
-                                    Registrations</a></li>
-                            <li><a href="<?= base_url('certificates') ?>"><i class="bi bi-chevron-right"></i>
-                                    Certificates</a></li>
-                            <li><a href="<?= base_url('gallery') ?>"><i class="bi bi-chevron-right"></i> Gallery</a>
-                            </li>
+                            <li><a href="<?= base_url('registrations') ?>"><i class="bi bi-chevron-right"></i> Registrations</a></li>
+                            <li><a href="<?= base_url('certificates') ?>"><i class="bi bi-chevron-right"></i> Certificates</a></li>
+                            <li><a href="<?= base_url('gallery') ?>"><i class="bi bi-chevron-right"></i> Gallery</a></li>
                         </ul>
                     </div>
 
-                    <!-- Resources -->
                     <div class="col-lg-2 col-md-6 mb-4">
                         <h5 class="footer-heading">Resources</h5>
                         <ul class="footer-links">
                             <li><a href="<?= base_url('about') ?>"><i class="bi bi-chevron-right"></i> About Us</a></li>
                             <li><a href="<?= base_url('faq') ?>"><i class="bi bi-chevron-right"></i> FAQs</a></li>
-                            <li><a href="<?= base_url('support') ?>"><i class="bi bi-chevron-right"></i> Support</a>
-                            </li>
-                            <li><a href="<?= base_url('privacy-policy') ?>"><i class="bi bi-chevron-right"></i> Privacy
-                                    Policy</a></li>
+                            <li><a href="<?= base_url('support') ?>"><i class="bi bi-chevron-right"></i> Support</a></li>
+                            <li><a href="<?= base_url('privacy-policy') ?>"><i class="bi bi-chevron-right"></i> Privacy Policy</a></li>
                         </ul>
                     </div>
 
-                    <!-- Contact -->
                     <div class="col-lg-4 col-md-6">
                         <h5 class="footer-heading">Contact Us</h5>
 
@@ -92,8 +80,7 @@
                 </div>
             </div>
 
-            <!-- Footer Bottom -->
-            <div class="footer-bottom">
+            <div class="footer-bottom" style="border-top: 1px solid #f1f1f1;">
                 <div class="footer-copyright">
                     © <?= date('Y') ?>
                     <a href="<?= base_url('/') ?>">EventHub</a>. All Rights Reserved.
@@ -108,11 +95,8 @@
         </div>
     </footer>
 
-    <!-- ================= JS ================= -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
     <script src="<?= base_url('assets/js/student.js') ?>"></script>
 
     </body>
-
-    </html>
+</html>

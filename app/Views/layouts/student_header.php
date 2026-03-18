@@ -1,157 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($title ?? 'College Event Management System') ?></title>
-
-    <!-- Bootstrap CSS -->
+    <title><?= esc($title ?? 'EduConfPro | Student Dashboard') ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/student.css') ?>">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand-primary: #0056b3; --brand-dark: #003399; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .nav-link { color: #64748b !important; font-weight: 600; border-bottom: 2px solid transparent; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--brand-primary) !important; border-bottom: 2px solid var(--brand-primary); }
+        .logo-container { width: 65px; height: 65px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .logo-img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.9); }
+        .user-avatar { background: var(--brand-primary); width: 38px; height: 38px; box-shadow: 0 4px 10px rgba(0, 86, 179, 0.2); }
+    </style>
 </head>
-
 <body>
-
-    <!-- ================= TOP BAR ================= -->
-    <div class="top-bar">
-        <div class="container-fluid px-4">
-            <div class="d-flex justify-content-between align-items-center">
-                <div class="contact-info">
-                    <a href="mailto:info@college.edu" class="text-decoration-none">
-                        <i class="bi bi-envelope-fill"></i> info@college.edu
-                    </a>
-                    <a href="tel:+911234567890" class="ms-3 text-decoration-none">
-                        <i class="bi bi-telephone-fill"></i> +91 12345 67890
-                    </a>
-                </div>
-
-                <div class="social-links">
-                    <a href="#"><i class="bi bi-facebook"></i></a>
-                    <a href="#"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#"><i class="bi bi-instagram"></i></a>
-                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                </div>
-            </div>
+    <div class="top-bar py-2" style="background-color: var(--brand-dark);"> 
+        <div class="container-fluid px-4 d-flex justify-content-between text-white">
+            <small class="opacity-75"><i class="bi bi-envelope-fill me-1"></i> info@college.edu</small>
+            <div class="social-links d-none d-sm-block"><i class="bi bi-facebook ms-3 opacity-75"></i><i class="bi bi-instagram ms-3 opacity-75"></i></div>
         </div>
     </div>
-
-    <!-- ================= HEADER ================= -->
-    <header class="dashboard-header">
-        <div class="container-fluid px-4">
-            <div class="d-flex align-items-center justify-content-between">
-
-                <!-- Logo -->
-                <a href="<?= base_url('/') ?>" class="logo-section text-decoration-none">
-                    <div class="logo-icon">
-                        <i class="bi bi-calendar-event"></i>
-                    </div>
-                    <div class="logo-text">
-                        EventHub
-                        <span>College Events</span>
-                    </div>
-                </a>
-
-                <!-- Mobile Menu Toggle -->
-                <button class="d-lg-none mobile-toggle" onclick="toggleMenu()">
-                    <i class="bi bi-list" id="menuIcon"></i>
+    <header class="bg-white shadow-sm sticky-top">
+        <div class="container-fluid px-4 py-1 d-flex align-items-center justify-content-between">
+            <a href="<?= site_url('student/dashboard') ?>" class="logo-container">
+                <img src="<?= base_url('assets/img/logo.png') ?>" alt="Logo" class="logo-img">
+            </a>
+            <nav class="d-none d-lg-flex gap-2">
+                <a href="<?= site_url('student/dashboard') ?>" class="nav-link <?= (url_is('student/dashboard')) ? 'active' : '' ?>">Dashboard</a>
+                <a href="<?= site_url('student/event') ?>" class="nav-link <?= (url_is('student/event')) ? 'active' : '' ?>">Events</a>
+                <a href="<?= site_url('student/event_register') ?>" class="nav-link <?= (url_is('student/event_register')) ? 'active' : '' ?>">My Registrations</a>
+                <a href="<?= site_url('student/certificates') ?>" class="nav-link <?= (url_is('student/certificates')) ? 'active' : '' ?>">Certificates</a>
+            </nav>
+            <?php
+                $userName = session()->get('username') ?? 'Student';
+                $userEmail = session()->get('email') ?? 'student@college.edu';
+                $initials = strtoupper(substr($userName, 0, 1));
+            ?>
+            <div class="dropdown">
+                <button class="btn border-0 d-flex align-items-center gap-2 dropdown-toggle" data-bs-toggle="dropdown">
+                    <div class="user-avatar text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"><?= $initials ?></div>
+                    <span class="fw-semibold d-none d-md-inline text-dark"><?= esc($userName) ?></span>
                 </button>
-
-                <!-- Navigation -->
-                <nav class="nav-menu" id="navMenu">
-                    <a href="<?= base_url('user/dashboard') ?>"
-                        class="nav-link <?= ($active_page ?? '') === 'dashboard' ? 'active' : '' ?>">
-                        <i class="bi bi-speedometer2"></i> Dashboard
-                    </a>
-
-                    <a href="<?= base_url('user/explore_events') ?>"
-                        class="nav-link <?= ($active_page ?? '') === 'explore_events' ? 'active' : '' ?>">
-                        <i class="bi bi-calendar3"></i> Events
-                    </a>
-
-                    <a href="<?= base_url('user/my_events') ?>"
-                        class="nav-link <?= ($active_page ?? '') === 'my_events' ? 'active' : '' ?>">
-                        <i class="bi bi-clipboard-check"></i> My Registrations
-                    </a>
-
-                    <a href="<?= base_url('user/certificates') ?>"
-                        class="nav-link <?= ($active_page ?? '') === 'certificates' ? 'active' : '' ?>">
-                        <i class="bi bi-award-fill"></i> Certificates
-                    </a>
-                </nav>
-                <!-- User Section -->
-                <?php
-                $userName = session()->get('user_name') ?? 'Student';
-                $userRole = session()->get('user_role') ?? 'Student';
-                $userEmail = session()->get('user_email') ?? 'student@college.edu';
-
-                $initials = '';
-                foreach (explode(' ', $userName) as $p) {
-                    $initials .= strtoupper($p[0]);
-                }
-                ?>
-
-                <div class="user-section">
-                    <button class="action-btn d-none d-md-flex"><i class="bi bi-search"></i></button>
-                    <button class="action-btn d-none d-sm-flex">
-                        <i class="bi bi-bell"></i>
-                        <span class="notification-badge"></span>
-                    </button>
-
-                    <div class="dropdown">
-                        <button class="user-profile dropdown-toggle" data-bs-toggle="dropdown">
-                            <div class="user-avatar"><?= substr($initials, 0, 2) ?></div>
-
-                            <div class="user-info d-none d-md-block">
-                                <div class="user-name"><?= esc($userName) ?></div>
-                                <div class="user-role"><?= esc($userRole) ?></div>
-                            </div>
-
-                            <i class="bi bi-chevron-down d-none d-md-block"></i>
-                        </button>
-
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li class="dropdown-header text-center">
-                                <strong><?= esc($userName) ?></strong><br>
-                                <small><?= esc($userEmail) ?></small>
-                            </li>
-
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-
-                            <li><a class="dropdown-item" href="<?= base_url('profile') ?>"><i class="bi bi-person"></i>
-                                    My Profile</a></li>
-                            <li><a class="dropdown-item" href="<?= base_url('settings') ?>"><i class="bi bi-gear"></i>
-                                    Settings</a></li>
-                            <li><a class="dropdown-item" href="<?= base_url('help') ?>"><i
-                                        class="bi bi-question-circle"></i> Help</a></li>
-
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item text-danger" href="<?= base_url('logout') ?>">
-                                    <i class="bi bi-box-arrow-right"></i> Logout
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-3">
+                    <li class="px-3 py-2 border-bottom">
+                        <p class="mb-0 fw-bold"><?= esc($userName) ?></p>
+                        <small class="text-muted"><?= esc($userEmail) ?></small>
+                    </li>
+                    <li><a class="dropdown-item mt-2" href="<?= site_url('student/profile') ?>"><i class="bi bi-person me-2"></i> Profile</a></li>
+                    <li><a class="dropdown-item text-danger" href="<?= site_url('auth/logout') ?>"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                </ul>
             </div>
         </div>
     </header>
-
-    <!-- ================= MAIN CONTENT START ================= -->
-    <main class="main-content">
+    <main class="py-4">

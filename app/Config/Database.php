@@ -22,14 +22,17 @@ class Database extends Config
     /**
      * The default database connection.
      *
+     /**
+     * The default database connection.
+     *
      * @var array<string, mixed>
      */
     public array $default = [
         'DSN'          => '',
         'hostname'     => 'localhost',
-        'username'     => '',
-        'password'     => '',
-        'database'     => '',
+        'username'     => 'root',              // <-- 1. Username 'root' karein
+        'password'     => '',                  // <-- 2. Password khali (blank) chhodein
+        'database'     => 'educonfpro1_db',    // <-- 3. Apna database name likhein
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,
